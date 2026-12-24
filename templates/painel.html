@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Painel de rede</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='painel.css') }}" />
+  </head>
+  <body data-intervalo="{{ intervalo }}">
+    <header>
+      <h1 id="resumo" role="status">Lendo a rede</h1>
+      <p id="hora"></p>
+    </header>
+    <main>
+      <section aria-label="Pontos de acesso"><ul id="pontos"></ul></section>
+      <section aria-labelledby="t-eventos">
+        <h2 id="t-eventos">O que mudou</h2>
+        <ol id="eventos"></ol>
+      </section>
+    </main>
+    <footer>Rede inventada. Nenhum dado real.</footer>
+    <script src="{{ url_for('static', filename='painel.js') }}"></script>
+  </body>
+</html>
