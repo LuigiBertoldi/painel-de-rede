@@ -6,6 +6,19 @@ Mostra em uma tela se os pontos de Wi-Fi estão no ar e se algum está cheio. Fe
 
 A rede desta versão é inventada. Dá para derrubar um ponto pelo botão e ver o aviso aparecer. O painel que uso no trabalho é outro código e fica privado.
 
+## Como funciona
+
+```mermaid
+flowchart LR
+  F["Fonte<br>lê os pontos de Wi-Fi"] -->|a cada 3 s| V["Vigia<br>compara com a leitura anterior"]
+  V --> S["Situação de cada ponto<br>fora, cheio, atenção ou ok"]
+  V -->|só quando muda| E["Lista de avisos"]
+  S --> A["/api/estado"]
+  E --> A
+  A --> T["Tela na TV"]
+  F -.->|leitura falhou| X["A tela avisa que parou"]
+```
+
 ## Decisões
 
 | Decisão | Motivo |
